@@ -1,206 +1,230 @@
 import { useState, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
 
 const portfolioImages = {
   profile:
     "https://api.builder.io/api/v1/image/assets/TEMP/0468b51298414b9c6fb21cc6fe3218a379d0e5fa?width=920",
-  project1:
-    "/assets/SafeScript-Logo.jpg",
-  project2:
-    "/assets/Mindryx-Page.png",
-  project3:
-    "/assets/Network_Architecture.png",
-  project4:
-    "/assets/Power_BI_Dashboard.png",
-  project5:
-    "/assets/Blog_pic.jpg",
-  project6:
-    "/assets/Portfolio_Pic.jpg",
-  project7:
-    "https://api.builder.io/api/v1/image/assets/TEMP/59e42bb15b97198af3623297b09c14aa0283e0cd?width=1126",
-  // Technology icons - Add new ones here
-  react:
-    "https://api.builder.io/api/v1/image/assets/TEMP/969e098303d96b7d7bf2806520b3c3db56a63192?width=80",
-  python:
-    "https://api.builder.io/api/v1/image/assets/TEMP/2347053b8cc6fefd38ac7b0b1e62002c2d255d6a?width=80",
-  javascript:
-    "https://api.builder.io/api/v1/image/assets/TEMP/54540fafa16b93ea7cd47d6f5cd667534ed5e8bc?width=80",
-  tailwind:
-    "https://api.builder.io/api/v1/image/assets/TEMP/faa214df9db6ae5561bd4d3e68cf2c9a16f8f6a3?width=80",
-  html: "https://api.builder.io/api/v1/image/assets/TEMP/3908ae717237f316e90188d7fd96e17f4b48dd56?width=80",
-  css: "https://api.builder.io/api/v1/image/assets/TEMP/7a67d672bee004b637ec60f981545a77d7b3f4a5?width=80",
-  // New technology icons (placeholder URLs - replace with actual icon URLs)
-  java: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
-  typescript:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-  csharp:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",
-  cpp: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
-  c: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg",
-  nextjs:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-  angular:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
-  express:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
-  nodejs:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
-  dotnet:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg",
-  mongodb:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-  mysql:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-  firebase:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
-  git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-  vscode:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
-  intellij:
-    "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg",
-  sql: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-  jest: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg",
+  finRecon: "/assets/fin-recon-dbt.svg",
+  amlRag: "/assets/aml-rag-agent.svg",
+  homeCredit: "/assets/home-credit-ml.svg",
+  iotPipeline: "/assets/Power_BI_Dashboard.png",
+  safeScript: "/assets/SafeScript-Logo.jpg",
+  mindryx: "/assets/Mindryx-Page.png",
+  azureNetworking: "/assets/Network_Architecture.png",
 };
 
-const technologies = [
-  { name: "Java", icon: portfolioImages.java },
-  { name: "Python", icon: portfolioImages.python },
-  { name: "TypeScript", icon: portfolioImages.typescript },
-  { name: "React", icon: portfolioImages.react },
-  { name: "Next.js", icon: portfolioImages.nextjs },
-  { name: "Angular", icon: portfolioImages.angular },
-  { name: "Express.js", icon: portfolioImages.express },
-  { name: "MongoDB", icon: portfolioImages.mongodb },
-  { name: "MySQL", icon: portfolioImages.mysql },
-  { name: "TailwindCSS", icon: portfolioImages.tailwind },
-  { name: "Jest", icon: portfolioImages.jest },
-  { name: "C", icon: portfolioImages.c },
-  { name: "C#", icon: portfolioImages.csharp },
-  { name: "VSCode API", icon: portfolioImages.vscode },
+const skillCategories = [
+  {
+    category: "Data Engineering",
+    items: [
+      "Snowflake",
+      "Apache NiFi",
+      "Databricks",
+      "dbt",
+      "PySpark",
+      "Apache Airflow",
+      "Delta Lake",
+      "Kafka / Redpanda",
+    ],
+  },
+  {
+    category: "Languages & Analytics",
+    items: [
+      "SQL",
+      "Python",
+      "Java",
+      "TypeScript",
+      "C#",
+      "C",
+      "Pandas / NumPy",
+      "Scikit-learn",
+      "MLflow",
+      "Power BI",
+    ],
+  },
+  {
+    category: "Cloud & Observability",
+    items: [
+      "AWS",
+      "Azure",
+      "Docker",
+      "Terraform",
+      "GitHub Actions",
+      "Prometheus",
+      "Grafana",
+      "PostgreSQL",
+      "MySQL",
+    ],
+  },
+  {
+    category: "Software & Web",
+    items: [
+      "React",
+      "Next.js",
+      "Angular",
+      "Node.js",
+      ".NET",
+      "TailwindCSS",
+      "Supabase",
+      "Jest",
+    ],
+  },
 ];
 
 const experiences = [
   {
     id: 1,
-    title: "Digital Transformation Project Manager",
-    company: "Airbond Travel",
-    period: "Jun 2025 - Present",
-    location: "Toronto, ON",
-    logo: "/assets/airbond-logo.jpg",
+    title: "Data Engineer",
+    company: "Sun Life (SLC Management) · via Jarvis Consulting",
+    period: "Jun 2026 - Present",
+    location: "Toronto, ON · Hybrid",
+    logo: "/assets/slc-logo.jpg",
     description:
-    "Guided the company president on technology decisions and led the modernization of the website with AI-powered trip planning and a booking engine. Coordinated payment integrations, streamlined workflows with Power Automate, and created an IT training handbook. Prepared marketing initiatives and delivered general IT support to ensure smooth adoption of new systems.",
+      "Delivered 5 production deployments within 6 months supporting Snowflake and NiFi data-platform modernization, including mortgage-party standardization, Global Investments data ingestion enhancements, and an Accounting Reconciliation Engine eliminating 20+ hours of monthly manual work. Built SQL transformations, Snowflake mappings, DDL updates, automated tests, source-to-target diagnostics, and environment-aware release evidence across DEV, UAT, and production.",
     skills: [
-      "Website Revamp",
-      "AI Booking System",
-      "Power Automate",
-      "Digital Marketing",
-      "IT Training",
+      "Snowflake",
+      "Apache NiFi",
+      "SQL",
+      "Python",
+      "Data Quality",
+      "CI/CD",
     ],
   },
   {
     id: 2,
+    title: "Data Engineer Trainee",
+    company: "Jarvis Consulting Group",
+    period: "Nov 2025 - May 2026",
+    location: "Toronto, ON",
+    logo: "/assets/jarvis-logo.jpg",
+    description:
+      "Built and optimized end-to-end medallion-architecture (Bronze/Silver/Gold) data pipelines on Databricks and Azure (ADLS Gen2, Blob Storage, Azure SQL) using PySpark and Delta Lake. Engineered a serverless AML RAG compliance agent on AWS (Bedrock, Lambda, Knowledge Bases) and developed a credit risk default scoring ML pipeline with XGBoost and LightGBM.",
+    skills: [
+      "Databricks",
+      "PySpark",
+      "Delta Lake",
+      "AWS",
+      "Azure",
+      "XGBoost",
+    ],
+  },
+  {
+    id: 3,
+    title: "Digital Transformation Project Lead",
+    company: "Airbond Travel",
+    period: "Jun 2025 - Nov 2025",
+    location: "Toronto, ON",
+    logo: "/assets/airbond-logo.jpg",
+    description:
+      "Advised leadership on strategic technology initiatives and led the modernization of the company website with AI-powered trip planning and a booking engine. Integrated cost-effective payment gateways improving accounting workflow efficiency by 50%, automated processes with Power Automate, and created an IT training handbook.",
+    skills: [
+      "AI Booking System",
+      "Payment Integration",
+      "Power Automate",
+      "IT Strategy",
+    ],
+  },
+  {
+    id: 4,
     title: "Software Developer Intern",
-    company: "SOTI",
+    company: "SOTI Inc.",
     period: "Sep 2023 - Aug 2024",
     location: "Toronto, ON",
     logo: "/assets/SOTI-Logo.png",
     description:
-      "Resolved over 130 issues including unit tests and bugs, significantly improving frontend user experience. Increased software module coverage from 5% to 80% through comprehensive unit testing with Karma and Jasmine. Contributed to backend upgrades and security vulnerability resolution.",
+      "Resolved over 130 issues including bugs, feature enhancements, and unit tests, improving frontend UX in collaboration with QA and Product Owners. Contributed to upgrading backend services to a newer .NET version, resolved critical security vulnerabilities, and increased test coverage of a 15,000-line module from 5% to 80% using Karma and Jasmine.",
     skills: ["Angular", "C#", ".NET", "MySQL", "Jasmine", "Karma"],
   },
   {
-    id: 3,
+    id: 5,
     title: "STEM Program Mentor",
     company: "k2i academy",
     period: "May 2022 - Aug 2022",
     location: "Toronto, ON",
     logo: "/assets/Lassonde-Logo.jpg",
     description:
-      "Mentored 8 Grade 11 physics students in creating research posters on A.I. and data using Micro-bit. Taught students basic Machine Learning to analyze weather graphs and identify natural disasters through DIY weather stations.",
-    skills: ["Machine Learning", "Micro-bit", "STEM Education", "Physics"],
-  },
-  {
-    id: 4,
-    title: "Software Developer",
-    company: "Lassonde Blockchain Association",
-    period: "Sep 2023 - Jan 2024",
-    location: "Toronto, ON",
-    logo: "/assets/LBA-Logo.jpg",
-    description:
-      "Developed minimalist landing page and new blog submission feature following Figma design constraints. Built modern web applications using Next.js and React with responsive design principles.",
-    skills: ["Next.js", "React", "Tailwind", "Figma"],
-  },
-  {
-    id: 5,
-    title: "Frontend Developer",
-    company: "YuHacks 2023",
-    period: "June 2023 - Aug 2023",
-    location: "Toronto, ON",
-    logo: "/assets/yuHacks-logo.jpg",
-    description:
-      "Assembled modern landing page and developed custom JWT login/registration with error handling. Implemented GraphQL mutations to post data to backend for hacker form applications.",
-    skills: ["Next.js", "React", "TypeScript", "GraphQL", "JWT"],
+      "Mentored 8 Grade 11 physics students in building DIY Micro:bit weather stations, applying foundational machine learning to analyze weather data and detect natural disasters, and creating research posters while developing STEM teaching content.",
+    skills: ["Machine Learning", "Micro:bit", "STEM Education", "Physics"],
   },
 ];
-
 
 const projects = [
   {
     id: 1,
-    title: "SafeScript - VS Code Extension",
+    title: "fin-recon-dbt",
     description:
-      "AI-powered VS Code extension for C code security analysis. Combines custom static analysis with LLM to detect vulnerabilities and suggest secure alternatives. Features real-time analysis, CWE/CVE mapping, and one-click AI-guided fixes.",
-    image: portfolioImages.project1,
-    technologies: ["TypeScript", "VSCode API", "Jest"],
-    link: "https://github.com/farestrad/LLM-Assisted-Secure-Coding",
+      "End-to-end multi-currency financial reconciliation pipeline comparing SAP General Ledger entries against Holdings/Custody positions across local, functional, and CAD currencies. Features SCD2 snapshots, break aging marts, control-total tests, Airflow orchestration, Redpanda/Prometheus/Grafana observability, MLflow tolerance sweeps, and GitHub Actions CI/CD.",
+    image: portfolioImages.finRecon,
+    technologies: [
+      "Databricks",
+      "dbt",
+      "Airflow",
+      "Redpanda",
+      "Grafana",
+      "MLflow",
+    ],
+    link: "https://github.com/Humza987/fin-recon-dbt",
   },
   {
     id: 2,
-    title: "Mindryx - AI Study Platform",
+    title: "AML RAG Compliance Agent",
     description:
-      "Full-stack AI-powered quiz generation platform. Generates quizzes from topics or PDFs using WebLLM and cloud functions, integrates Stripe Sandbox for payments, and supports PDF OCR with Tesseract.js.",
-    image: portfolioImages.project2,
-    technologies: ["Next.js", "Supabase", "Docker", "WebLLM", "Stripe"],
-    link: "https://github.com/Humza987/Mindryx",
+      "Serverless anti-money laundering compliance system built on AWS Bedrock and Knowledge Bases with a LangChain agent workflow. Automates transaction risk scoring, sanctions checks, and structured compliance reporting through API-driven Lambda workflows and a Streamlit document-ingestion UI.",
+    image: portfolioImages.amlRag,
+    technologies: ["AWS Bedrock", "Lambda", "LangChain", "Python", "Streamlit"],
+    link: "https://github.com/Humza987",
   },
   {
     id: 3,
-    title: "Azure Networking Environment",
+    title: "Home Credit Default Scoring ML",
     description:
-      "Engineered a secure, multi-tier Azure networking environment with Terraform, including VNets, subnets, NAT Gateway, private endpoints, VNet peering, and Application Gateway. Automated deployment of Spring Boot apps on private VMs.",
-    image: portfolioImages.project3,
-    technologies: ["Azure", "Terraform", "Spring Boot"],
-    link: "https://github.com/Humza987/Azure_Networking",
+      "End-to-end credit risk default scoring pipeline built with Python, Pandas, NumPy, and Scikit-learn. Engineered bureau-level credit history features, handled class imbalance with scale_pos_weight tuning, and evaluated Logistic Regression, Random Forest, LightGBM, and XGBoost using AUC, Gini, KS, and AUPRC.",
+    image: portfolioImages.homeCredit,
+    technologies: ["Python", "XGBoost", "LightGBM", "Scikit-learn", "Pandas"],
+    link: "https://github.com/jarviscanada/jarvis_data_eng_HumzaInam",
   },
   {
     id: 4,
     title: "IoT Real-time Azure Streaming Pipeline",
     description:
-      "Real-time IoT telemetry pipeline using Azure Event Hub and Stream Analytics. Implements ML anomaly detection, integrates with Azure SQL and ADLS, and visualizes data in Power BI via Azure Functions.",
-    image: portfolioImages.project4,
-    technologies: [".NET", "Azure", "SQL", "Power BI"],
+      "Real-time IoT telemetry pipeline streaming 8,000+ device events with sub-second latency from IoT Central through Event Hub and Stream Analytics into Azure SQL and ADLS. Includes ML anomaly detection and incremental Power BI dashboard updates via timer-triggered .NET Azure Functions.",
+    image: portfolioImages.iotPipeline,
+    technologies: [
+      "Azure",
+      "Event Hub",
+      "Stream Analytics",
+      "SQL",
+      "Power BI",
+    ],
     link: "https://github.com/Humza987/Azure_IoT_Realtime_Data_Pipeline",
   },
   {
     id: 5,
-    title: "Cloud-Deployed Blog Platform",
+    title: "SafeScript - VS Code Extension",
     description:
-      "Full-stack MERN blog platform with automated CI/CD pipeline, image upload, and cloud deployment. Implemented RESTful API with Express.js backend and MongoDB Atlas for CRUD operations.",
-    image: portfolioImages.project5,
-    technologies: ["React", "Express.js", "MongoDB"],
-    link: "https://github.com/Humza987/Blog_Platform",
+      "Winner of the P.E.O. York Chapter Award for Greatest Commercial Potential. AI-powered VS Code extension for C code security analysis combining custom static analysis with LLMs for real-time vulnerability detection, CWE/CVE mapping, and one-click guided fixes.",
+    image: portfolioImages.safeScript,
+    technologies: ["TypeScript", "VS Code API", "LLM", "Jest"],
+    link: "https://github.com/farestrad/LLM-Assisted-Secure-Coding",
   },
   {
     id: 6,
-    title: "Portfolio Website",
+    title: "Mindryx - AI Study Platform",
     description:
-      "A modern, responsive portfolio website built with React and featuring smooth animations and dark/light mode support.",
-    image: portfolioImages.project6,
-    technologies: ["React", "TypeScript", "TailwindCSS"],
-    link: "https://github.com/placeholder",
+      "Full-stack AI-powered quiz generation platform generating assessments from topics or PDFs using WebLLM and serverless functions, with Stripe Sandbox payments, cloud database persistence, and PDF OCR via Tesseract.js.",
+    image: portfolioImages.mindryx,
+    technologies: ["Next.js", "Supabase", "Docker", "WebLLM", "Stripe"],
+    link: "https://github.com/Humza987/Mindryx",
+  },
+  {
+    id: 7,
+    title: "Azure Networking Environment",
+    description:
+      "Secure, multi-tier Azure networking environment provisioned with Terraform, including VNets, subnets, NAT Gateway, private endpoints, VNet peering, and Application Gateway with automated Spring Boot deployments on private VMs.",
+    image: portfolioImages.azureNetworking,
+    technologies: ["Azure", "Terraform", "IaC", "Spring Boot"],
+    link: "https://github.com/Humza987/Azure_Networking",
   },
 ];
-
 
 const socialLinks = {
   email: "mailto:humzainam@gmail.com",
@@ -208,14 +232,15 @@ const socialLinks = {
   github: "https://github.com/Humza987",
 };
 
-const resumeLink = "https://drive.google.com/file/d/1gSNihxSlKWQNvo6sESqGfn3zjwNhFQkk/view?usp=sharing"; // Modifiable
+const resumeLink =
+  "https://drive.google.com/file/d/1gSNihxSlKWQNvo6sESqGfn3zjwNhFQkk/view?usp=sharing"; // Update with latest resume PDF link
 
 // Animated typing text component
 function AnimatedTypingText({ isDarkMode }: { isDarkMode: boolean }) {
   const phrases = [
-    "develop creative solutions",
-    "tackle challenges",
-    "study the impact of technology",
+    "build reliable data pipelines",
+    "modernize financial data platforms",
+    "turn raw data into governed insights",
   ];
 
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
@@ -254,7 +279,7 @@ function AnimatedTypingText({ isDarkMode }: { isDarkMode: boolean }) {
 
   return (
     <div className="text-lg sm:text-xl lg:text-2xl text-portfolio-text-secondary mb-6">
-      <span className={isDarkMode ? '' : 'text-gray-700'}>I like to </span>
+      <span className={isDarkMode ? "" : "text-gray-700"}>I like to </span>
       <span className="text-portfolio-accent font-medium">{currentText}</span>
       <span
         className={`text-portfolio-accent ${showCursor ? "opacity-100" : "opacity-0"} transition-opacity`}
@@ -282,7 +307,7 @@ function ExperienceTimeline() {
           }
         });
       },
-      { threshold: 0.3 },
+      { threshold: 0.2 },
     );
 
     const items = timelineRef.current?.querySelectorAll("[data-index]");
@@ -304,7 +329,7 @@ function ExperienceTimeline() {
               ? "opacity-100 translate-y-0"
               : "opacity-0 translate-y-10"
           }`}
-          style={{ transitionDelay: `${index * 200}ms` }}
+          style={{ transitionDelay: `${index * 150}ms` }}
         >
           <div className="absolute left-2 lg:left-1/2 lg:transform lg:-translate-x-1/2 w-4 h-4 bg-portfolio-accent rounded-full border-4 border-portfolio-bg z-10 shadow-lg"></div>
 
@@ -316,49 +341,51 @@ function ExperienceTimeline() {
             >
               <div className="bg-portfolio-accent-dark rounded-xl p-6 lg:p-8 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
                 <div className="space-y-4">
-                  <div
-                    className={`flex items-center gap-4`}
-                  >
-              <div className="w-12 h-12 lg:w-16 lg:h-16 flex items-center justify-center rounded-lg bg-portfolio-accent-dark">
-                <img
-                  src={experience.logo}
-                  alt={`${experience.company} logo`}
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
+                  <div className="flex items-center gap-4">
                     <div
-                      className={
-                        "lg:text-left"
-                      }
+                      className={`w-14 h-14 lg:w-16 lg:h-16 flex-shrink-0 flex items-center justify-center rounded-lg overflow-hidden ${
+                        experience.logo.includes("jarvis")
+                          ? "bg-[#E53935]"
+                          : "bg-white p-1.5"
+                      }`}
                     >
+                      <img
+                        src={experience.logo}
+                        alt={`${experience.company} logo`}
+                        className={
+                          experience.logo.includes("jarvis")
+                            ? "w-full h-full object-cover"
+                            : "max-w-full max-h-full object-contain"
+                        }
+                      />
+                    </div>
+                    <div className="text-left">
                       <h3 className="text-xl lg:text-2xl font-semibold text-white">
                         {experience.title}
                       </h3>
-                      <p className="text-lg lg:text-xl text-portfolio-accent font-medium">
+                      <p className="text-base lg:text-lg text-portfolio-accent font-medium">
                         {experience.company}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-left">
                     <span className="text-portfolio-text-secondary">
                       {experience.period}
                     </span>
-                    <span className="hidden sm:block text-portfolio-text-secondary">•</span>
+                    <span className="hidden sm:block text-portfolio-text-secondary">
+                      •
+                    </span>
                     <span className="text-portfolio-text-secondary">
                       {experience.location}
                     </span>
                   </div>
 
-
-                                    <p className="text-portfolio-text-secondary leading-relaxed text-left">
+                  <p className="text-portfolio-text-secondary leading-relaxed text-left">
                     {experience.description}
                   </p>
 
-
-                  <div
-                    className={`flex flex-wrap gap-2 ${index % 2 === 0 ? "lg:justify-end" : ""}`}
-                  >
+                  <div className="flex flex-wrap gap-2">
                     {experience.skills.map((skill, skillIndex) => (
                       <span
                         key={skillIndex}
@@ -425,7 +452,7 @@ function ProjectDisplay() {
           {visibleProjects.map((project, index) => (
             <div
               key={`${project.id}-${currentIndex}-${index}`}
-              className="bg-portfolio-accent-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 animate-fade-in"
+              className="bg-portfolio-accent-dark rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 animate-fade-in flex flex-col"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               <div className="relative overflow-hidden">
@@ -434,85 +461,80 @@ function ProjectDisplay() {
                   alt={project.title}
                   className="w-full h-48 lg:h-56 object-cover transition-transform duration-500 hover:scale-110"
                 />
-                <div className="absolute inset-0 bg-black/20"></div>
+                <div className="absolute inset-0 bg-black/15"></div>
               </div>
 
-              <div className="p-6 space-y-4">
+              <div className="p-6 flex flex-col flex-1 space-y-4">
                 <h3 className="text-xl lg:text-2xl font-semibold text-white">
                   {project.title}
                 </h3>
-                <p className="text-portfolio-text-secondary leading-relaxed text-sm lg:text-base">
+                <p className="text-portfolio-text-secondary leading-relaxed text-sm lg:text-base flex-1">
                   {project.description}
                 </p>
 
-                <div className="flex justify-center gap-3 flex-wrap">
+                <div className="flex justify-center gap-2 flex-wrap pt-1">
                   {project.technologies.map((tech, techIndex) => (
-                    <div key={techIndex} className="flex items-center gap-2">
-                      <img
-                        src={technologies.find((t) => t.name === tech)?.icon}
-                        alt={tech}
-                        className="w-5 h-5"
-                      />
-                      <span className="text-xs text-portfolio-text-secondary">
-                        {tech}
-                      </span>
-                    </div>
+                    <span
+                      key={techIndex}
+                      className="px-3 py-1 bg-portfolio-accent/20 text-portfolio-accent text-xs font-medium rounded-full"
+                    >
+                      {tech}
+                    </span>
                   ))}
                 </div>
 
-                {project.id !== 6 && (<a
-               
-               href={project.link}
-               target="_blank"
-               rel="noopener noreferrer"
-               className="block w-full text-center px-6 py-3 bg-portfolio-accent text-black text-base font-medium rounded-lg hover:bg-opacity-90 transition-all hover:scale-105"
-             >
-               Learn More
-             </a>
-           )}
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full text-center px-6 py-3 bg-portfolio-accent text-black text-base font-medium rounded-lg hover:bg-opacity-90 transition-all hover:scale-105"
+                >
+                  Learn More
+                </a>
               </div>
             </div>
           ))}
         </div>
 
         {/* Navigation arrows */}
-{/* Navigation arrows */}
-<button
- onClick={prevProjects}
- className="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-16 w-12 h-12 bg-portfolio-accent/5 hover:bg-portfolio-accent/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all hover:scale-110"
->
- <svg
-   className="w-6 h-6"
-   fill="none"
-   stroke="currentColor"
-   viewBox="0 0 24 24"
- >
-   <path
-     strokeLinecap="round"
-     strokeLinejoin="round"
-     strokeWidth={2}
-     d="M15 19l-7-7 7-7"
-   />
- </svg>
-</button>
-<button
- onClick={nextProjects}
- className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-16 w-12 h-12 bg-portfolio-accent/5 hover:bg-portfolio-accent/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all hover:scale-110"
->
- <svg
-   className="w-6 h-6"
-   fill="none"
-   stroke="currentColor"
-   viewBox="0 0 24 24"
- >
-   <path
-     strokeLinecap="round"
-     strokeLinejoin="round"
-     strokeWidth={2}
-     d="M9 5l7 7-7 7"
-   />
- </svg>
-</button>
+        <button
+          onClick={prevProjects}
+          aria-label="Previous projects"
+          className="absolute left-0 top-1/2 transform -translate-y-1/2 -translate-x-4 xl:-translate-x-16 w-12 h-12 bg-portfolio-accent/15 hover:bg-portfolio-accent/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all hover:scale-110"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+        </button>
+        <button
+          onClick={nextProjects}
+          aria-label="Next projects"
+          className="absolute right-0 top-1/2 transform -translate-y-1/2 translate-x-4 xl:translate-x-16 w-12 h-12 bg-portfolio-accent/15 hover:bg-portfolio-accent/30 backdrop-blur-sm rounded-full flex items-center justify-center text-white transition-all hover:scale-110"
+        >
+          <svg
+            className="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </button>
       </div>
 
       {/* Dots indicator */}
@@ -521,6 +543,7 @@ function ProjectDisplay() {
           <button
             key={index}
             onClick={() => setCurrentIndex(index)}
+            aria-label={`Go to project ${index + 1}`}
             className={`w-3 h-3 rounded-full transition-all hover:scale-125 ${
               index === currentIndex
                 ? "bg-portfolio-accent shadow-lg"
@@ -551,7 +574,7 @@ export default function Index() {
           }
         });
       },
-      { threshold: 0.5 },
+      { threshold: 0.4 },
     );
 
     const sections = document.querySelectorAll("section[id]");
@@ -567,10 +590,6 @@ export default function Index() {
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
     document.documentElement.classList.toggle("dark");
-  };
-
-  const showAllProjects = () => {
-    alert("All projects view - implement as needed!");
   };
 
   return (
@@ -678,6 +697,7 @@ export default function Index() {
             </a>
             <button
               onClick={toggleTheme}
+              aria-label="Toggle theme"
               className="p-2 rounded-lg hover:bg-portfolio-accent/20 transition-all hover:scale-110"
             >
               {isDarkMode ? (
@@ -728,14 +748,20 @@ export default function Index() {
                   Hey there. I'm Humza.
                 </h2>
                 <h1 className="text-3xl sm:text-4xl lg:text-5xl font-normal text-portfolio-accent animate-slide-up">
-                  SOFTWARE DEVELOPER
+                  DATA ENGINEER
                 </h1>
               </div>
 
               <AnimatedTypingText isDarkMode={isDarkMode} />
 
-              <p className={`text-lg sm:text-xl lg:text-2xl leading-relaxed animate-fade-in-delay ${isDarkMode ? 'text-portfolio-text-secondary' : 'text-gray-700'}`}>
-              I enjoy tinkering with software and hardware, experimenting with new tech, and working on projects that drive real change to help people. I’m curious about the socio-economic and psychological impacts of tech. Looking for full-time software opportunities.
+              <p
+                className={`text-lg sm:text-xl lg:text-2xl leading-relaxed animate-fade-in-delay ${isDarkMode ? "text-portfolio-text-secondary" : "text-gray-700"}`}
+              >
+                Data Engineer and Computer Engineering graduate building
+                governed, auditable financial and cloud data pipelines. Currently
+                modernizing Snowflake and Apache NiFi platforms at Sun Life (SLC
+                Management), with hands-on experience in Databricks, dbt, AWS,
+                Azure, and full-stack software engineering.
               </p>
             </div>
 
@@ -761,92 +787,104 @@ export default function Index() {
         </div>
       </section>
 
-{/* About Me Section */}
-<section
-  ref={aboutRef}
-  id="about"
-  className="min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-16"
->
-  <div className="max-w-7xl mx-auto w-full">
-    <div className="space-y-8 lg:space-y-12 text-center">
-      <div className="space-y-4">
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal animate-fade-in">
-          About Me
-        </h2>
-        <div className="flex items-center gap-2 justify-center">
-          <div className="w-4 lg:w-6 h-0.5 bg-portfolio-accent animate-width-expand"></div>
-          <span className="text-sm lg:text-lg text-portfolio-accent">
-            Who Am I?
-          </span>
-        </div>
-
-        {/* Logos Below "Who Am I?" */}
-        <div className="flex justify-center items-center gap-6 mt-4 animate-fade-in">
-          <img
-            src="/assets/SOTI-Logo.png"
-            alt="SOTI Logo"
-            className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 object-contain"
-            />
-          <img
-            src="/assets/Lassonde-Logo.jpg"
-            alt="Lassonde Logo"
-            className="w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 object-contain"
-            />
-        </div>
-      </div>
-
-      <p
-        className={`text-lg sm:text-xl lg:text-2xl leading-relaxed max-w-4xl mx-auto animate-fade-in-delay ${
-          isDarkMode ? "text-portfolio-text-secondary" : "text-gray-700"
-        }`}
+      {/* About Me Section */}
+      <section
+        ref={aboutRef}
+        id="about"
+        className="min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-16 py-20"
       >
-        I’m a Computer Engineering graduate from York University with a
-        passion for building software that makes a real difference in people’s
-        lives. My recent work centers on full-stack web development using
-        Next.js, React, TailwindCSS, backed by a foundation in Java, C, and
-        Python.
+        <div className="max-w-7xl mx-auto w-full">
+          <div className="space-y-8 lg:space-y-12 text-center">
+            <div className="space-y-4">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal animate-fade-in">
+                About Me
+              </h2>
+              <div className="flex items-center gap-2 justify-center">
+                <div className="w-4 lg:w-6 h-0.5 bg-portfolio-accent animate-width-expand"></div>
+                <span className="text-sm lg:text-lg text-portfolio-accent">
+                  Who Am I?
+                </span>
+              </div>
 
-        Through internships and extracurricular projects, I’ve contributed
-        to production-grade applications, including SafeScript, an
-        award-winning VS Code extension recognized for its commercial
-        potential.
+              {/* Logos Below "Who Am I?" */}
+              <div className="flex justify-center items-center gap-8 mt-6 animate-fade-in flex-wrap">
+                <div className="w-44 h-24 sm:w-52 sm:h-28 bg-white rounded-xl p-3 flex items-center justify-center shadow-lg">
+                  <img
+                    src="/assets/slc-logo.jpg"
+                    alt="SLC Management Logo"
+                    className="max-w-full max-h-full object-contain"
+                  />
+                </div>
+                <div className="w-44 h-24 sm:w-52 sm:h-28 bg-white rounded-xl p-3 flex items-center justify-center shadow-lg overflow-hidden">
+                  <img
+                    src="/assets/Lassonde-Logo.jpg"
+                    alt="Lassonde School of Engineering Logo"
+                    className="max-w-full max-h-full object-contain"
+                  />
+                </div>
+              </div>
+            </div>
 
-        I thrive at the intersection of software engineering, web
-        development, and product-focused innovation. If you’re looking for a
-        developer who combines technical depth with creativity and a keen
-        curiosity about technology’s broader impact, I’d love to connect.
-      </p>
+            <p
+              className={`text-lg sm:text-xl lg:text-2xl leading-relaxed max-w-4xl mx-auto animate-fade-in-delay ${
+                isDarkMode ? "text-portfolio-text-secondary" : "text-gray-700"
+              }`}
+            >
+              I’m a Data Engineer and York University Computer Engineering
+              graduate focused on building reliable, auditable data systems that
+              solve real operational problems. At Sun Life (SLC Management), I
+              deliver production Snowflake and Apache NiFi deployments for
+              investment and accounting teams — including an Accounting
+              Reconciliation Engine saving 20+ hours of manual work each month.
+              Before pivoting into data engineering through Jarvis Consulting
+              Group, I shipped full-stack software and backend upgrades at SOTI
+              Inc., led digital transformation initiatives at Airbond Travel,
+              and co-created SafeScript, winner of the P.E.O. York Chapter Award
+              for Greatest Commercial Potential.
+            </p>
 
-      <div className="grid grid-cols-3 sm:grid-cols-4 lg:flex lg:items-center lg:justify-center lg:gap-8 gap-4 lg:flex-wrap animate-stagger-in">
-        {technologies.map((tech, index) => (
-          <div
-            key={index}
-            className="flex flex-col items-center gap-1 lg:gap-2 hover:scale-110 transition-transform duration-300"
-            style={{ animationDelay: `${index * 100}ms` }}
-          >
-            <img
-              src={tech.icon}
-              alt={tech.name}
-              className="w-8 h-8 lg:w-10 lg:h-10"
-            />
-            <span className="text-xs lg:text-base text-portfolio-text-secondary">
-              {tech.name}
-            </span>
+            {/* Categorized Tech Stack (clean pills instead of cluttered icons) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto pt-4 text-left animate-stagger-in">
+              {skillCategories.map((group) => (
+                <div
+                  key={group.category}
+                  className={`rounded-xl p-5 border border-portfolio-accent/20 ${
+                    isDarkMode
+                      ? "bg-portfolio-accent-dark/80"
+                      : "bg-gray-50"
+                  }`}
+                >
+                  <h3 className="text-base lg:text-lg font-semibold text-portfolio-accent mb-3">
+                    {group.category}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <span
+                        key={item}
+                        className={`px-3 py-1.5 text-sm rounded-full font-medium transition-colors ${
+                          isDarkMode
+                            ? "bg-portfolio-bg/70 text-portfolio-text-secondary border border-portfolio-accent/15 hover:border-portfolio-accent/50 hover:text-white"
+                            : "bg-white text-gray-800 border border-gray-200 hover:border-portfolio-accent"
+                        }`}
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
-        ))}
-      </div>
-    </div>
-  </div>
-</section>
-
+        </div>
+      </section>
 
       {/* Experience Section */}
       <section
         ref={experienceRef}
         id="experience"
-        className="min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-16"
+        className="min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-16 py-20"
       >
-        <div className="max-w-7xl mx-auto w-full mt-36">
+        <div className="max-w-7xl mx-auto w-full mt-16">
           <div className="text-center space-y-8 lg:space-y-12 mb-16 lg:mb-20">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal">
               Experience
@@ -867,7 +905,7 @@ export default function Index() {
       <section
         ref={projectsRef}
         id="projects"
-        className="min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-16"
+        className="min-h-screen flex items-center justify-center px-4 sm:px-8 lg:px-16 py-20"
       >
         <div className="max-w-7xl mx-auto w-full">
           <div className="text-center space-y-8 lg:space-y-12 mb-12 lg:mb-16">
@@ -893,7 +931,9 @@ export default function Index() {
         }`}
       >
         <div className="max-w-7xl mx-auto text-center">
-          <p className={`text-lg lg:text-xl ${isDarkMode ? 'text-portfolio-text-secondary' : 'text-gray-700'}`}>
+          <p
+            className={`text-lg lg:text-xl ${isDarkMode ? "text-portfolio-text-secondary" : "text-gray-700"}`}
+          >
             Built with{" "}
             <span className="text-portfolio-accent font-medium">React</span> +{" "}
             <span className="text-portfolio-accent font-medium">Vite</span>
@@ -901,7 +941,7 @@ export default function Index() {
         </div>
       </footer>
 
-      <style jsx>{`
+      <style>{`
         @keyframes fade-in {
           from {
             opacity: 0;
